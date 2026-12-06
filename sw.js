@@ -1,7 +1,7 @@
-// Strength & Ride 2.1.2. Cache only public application assets, never account data or RPCs.
-const C = 'sr-v212';
+// Strength & Ride 2.1.3. Cache only public application assets, never account data or RPCs.
+const C = 'sr-v213';
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js';
-const A = ['./index.html','./app-2.1.2.js','./sync-2.1.2.js','./auth-2.1.2.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const A = ['./index.html','./app-2.1.3.js','./sync-2.1.3.js','./auth-2.1.3.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const urls = new Set(A.map(p=>new URL(p,self.registration.scope).href));
 const shell = new URL('./index.html',self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
