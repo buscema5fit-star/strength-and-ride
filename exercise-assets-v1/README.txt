@@ -1,0 +1,1 @@
+Upload the 38 approved files from SR_Exercise_Assets_V1_Upload.zip directly into this directory. Do not rename the files. The service worker requires every file before installation.
