@@ -1,7 +1,9 @@
-// Strength & Ride 2.1.3. Cache only public application assets, never account data or RPCs.
-const C = 'sr-v213';
+// Strength & Ride 2.2.0 – Exercise Library V1. Cache only public application assets, never account data or RPCs.
+const C = 'sr-v220-library-v1';
 const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js';
-const A = ['./index.html','./app-2.1.3.js','./sync-2.1.3.js','./auth-2.1.3.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const A = ['./index.html','./app-2.1.3.js','./app-2.2.0.js','./exercise-library-v1.js','./sync-2.1.3.js','./auth-2.1.3.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const librarySlugs=["air-squat","romanian-deadlift","reverse-lunge","single-leg-calf-raise","push-up","barbell-bent-over-row","pull-up","side-plank","split-squat","single-leg-romanian-deadlift","glute-bridge","dumbbell-shoulder-press","dead-bug","bird-dog","marching-in-place","arm-circles","hip-circles","cat-cow","bodyweight-good-morning"];
+A.push(...librarySlugs.flatMap(slug=>['./'+slug+'.gif','./'+slug+'.png']));
 const urls = new Set(A.map(p=>new URL(p,self.registration.scope).href));
 const shell = new URL('./index.html',self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
