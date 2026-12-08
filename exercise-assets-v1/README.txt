@@ -1,1 +1,1 @@
-Upload the 38 approved files from SR_Exercise_Assets_V1_Upload.zip directly into this directory. Do not rename the files. The service worker requires every file before installation.
+The 38 approved GIF and PNG assets were uploaded into the repository root on main. Version 2.2.0 references them there; no additional upload is required.
