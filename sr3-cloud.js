@@ -19,7 +19,7 @@ async function run(){
  const g=generation,k=A.getKey(),id=user.id;busy=true;
  try{
   show(conflict?'Conflict detected':'Synchronizing…');const remote=await rpc();if(!valid(g,k,id))return;
-  let m=meta();const local=A.getState(),has=local.runs.length||local.standalone.length||local.profile.name||local.legacy||local.favorites.length||local.equipment.db.length||local.equipment.bar||m.dirty;
+  let m=meta();const local=A.getState(),has=JSON.stringify(local)!==JSON.stringify(M.empty())||m.dirty;
   if(m.revision===null){
    if(has&&remote.revision>0){mark(remote);return}
    if(remote.revision===0){m={...m,revision:0,dirty:!!has};write(m)}
@@ -30,7 +30,7 @@ async function run(){
    if(!result.accepted){mark(result);return}
    const latest=meta();write({...latest,revision:result.revision,dirty:(latest.serial||0)!==serial});
    if(meta().dirty){queue();return}
-  }else if(m.revision!==remote.revision&&remote.state){
+  }else if((m.revision!==remote.revision||!localStorage.getItem(k))&&remote.state){
    if(document.activeElement?.matches('input,textarea,select')){queue();return}
    A.applyRemote(remote.state);write({...m,revision:remote.revision,dirty:false})
   }
