@@ -1,7 +1,7 @@
 /* Strength & Ride – approved Exercise Library V1. Public assets only. */
 window.srLibrary=(()=>{
  const catalog=[["air-squat","Air Squat"],["romanian-deadlift","Romanian Deadlift (RDL)"],["reverse-lunge","Reverse Lunge (Alternating)"],["single-leg-calf-raise","Single-Leg Calf Raise"],["push-up","Push-up"],["barbell-bent-over-row","Barbell Bent-over Row"],["pull-up","Pull-up"],["side-plank","Side Plank – Hip Dips"],["split-squat","Split Squat"],["single-leg-romanian-deadlift","Single-Leg Romanian Deadlift"],["glute-bridge","Glute Bridge"],["dumbbell-shoulder-press","Dumbbell Shoulder Press"],["dead-bug","Dead Bug"],["bird-dog","Bird Dog"],["marching-in-place","Marching in Place"],["arm-circles","Arm Circles"],["hip-circles","Hip Circles"],["cat-cow","Cat-Cow"],["bodyweight-good-morning","Bodyweight Good Morning"]];
- const asset=(slug,ext)=>'./exercise-assets-v1/'+slug+'.'+ext;
+ const asset=(slug,ext)=>'./'+slug+'.'+ext;
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const pair=(slug,qualifier='')=>'<div class="sr-demo-actions"><button type="button" onclick="srLibrary.open(\''+slug+'\',\'png\')">View instructions'+qualifier+'</button><button type="button" class="primary" onclick="srLibrary.open(\''+slug+'\',\'gif\')">Watch a demonstration'+qualifier+'</button></div>';
  function training(name){
