@@ -1,7 +1,7 @@
 // V3 offline shell and public assets. No private API responses are cached.
-const C='sr-v300-stable-306',SDK='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js';
+const C='sr-v300-production-307',SDK='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js';
 const ids=['air-squat','barbell-romanian-deadlift','reverse-lunge','single-leg-calf-raise','push-up','barbell-bent-over-row','pull-up','side-plank','split-squat','single-leg-romanian-deadlift','glute-bridge','dumbbell-shoulder-press','dead-bug','bird-dog','marching-in-place','arm-circles','hip-circles','cat-cow','bodyweight-good-morning'];
-const files=['index.html','sr3.css?v=306','sr3-model.js?v=306','sr3-app.js?v=306','sr3-cloud.js?v=306','manifest-v3.webmanifest','icon-192.png','icon-512.png',...ids.flatMap(id=>[id+'.png',id+'.gif'])];
+const files=['index.html','sr3.css?v=307','sr3-model.js?v=307','sr3-app.js?v=307','sr3-cloud.js?v=307','manifest-v3.webmanifest','icon-192.png','icon-512.png',...ids.flatMap(id=>[id+'.png',id+'.gif'])];
 const urls=new Set(files.map(p=>new URL(p,self.registration.scope).href)),shell=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll([...Array.from(urls,u=>new Request(u,{cache:'reload'})),new Request(SDK,{cache:'reload',mode:'cors'})]);await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
